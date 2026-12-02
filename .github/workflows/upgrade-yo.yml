@@ -1,0 +1,14 @@
+name: Rebuild Pages
+on:
+  schedule:
+    - cron: "0 3 1 11 *"   # 1er novembre, 03:00 UTC, chaque année
+  workflow_dispatch:
+permissions:
+  pages: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api -X POST repos/${{ github.repository }}/pages/builds
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
