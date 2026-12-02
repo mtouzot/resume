@@ -31,7 +31,7 @@
           {% else %}
             {% assign age = y | minus: 1992 %}
           {% endif %}
-          <p>{{ site.resume_header_contact_info | replace: "{AGE}", age }}</p>
+          <p>{{ site.resume_header_contact_info | replace: "__AGE__", age }}</p>
         </div>
         {% endif %}
 
